@@ -166,15 +166,23 @@
             <a href="https://www.linkedin.com/in/vladislav-agapov-937921385" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
           </div>
         </div>
-        <form class="contact-form" id="contactForm">
+        <form class="contact-form" id="contactForm" action="https://formspree.io/f/mrpqvvjq" method="POST">
+          <input type="hidden" name="_subject" value="New enquiry from digital_renaissance.ai">
+          <input type="hidden" name="_next" value="https://vladagapov1969.github.io/digital_renaissance.ai/thanks.html">
           <label><span data-i18n="formName">Your name</span><input name="name" required autocomplete="name" placeholder="Jane Smith"></label>
           <label><span data-i18n="formEmail">Email address</span><input name="email" type="email" required autocomplete="email" placeholder="jane@company.com"></label>
           <label><span data-i18n="formInterest">I'm interested in</span>
-            <select name="interest"><option>AI consulting / engineering</option><option>Mathematics mentoring</option><option>AI technical mentoring</option><option>Enterprise automation</option><option>Other</option></select>
+            <select name="interest">
+              <option>AI consulting / engineering</option>
+              <option>Mathematics mentoring</option>
+              <option>AI technical mentoring</option>
+              <option>Enterprise automation</option>
+              <option>Other</option>
+            </select>
           </label>
           <label><span data-i18n="formMessage">A little about your goal</span><textarea name="message" rows="4" required placeholder="What are you trying to solve?"></textarea></label>
-          <button class="button button-primary form-submit" type="submit"><span data-i18n="formSubmit">Prepare email enquiry</span> <span>↗</span></button>
-          <p class="form-note" data-i18n="formNote">This form opens your email app with a prepared message. No information is stored on this website.</p>
+          <button class="button button-primary form-submit" type="submit"><span data-i18n="formSubmit">Send enquiry</span> <span>↗</span></button>
+          <p class="form-note" data-i18n="formNote">Sent directly to Vladislav. You'll get a reply at the email you provide.</p>
           <p class="form-status" id="formStatus" aria-live="polite"></p>
         </form>
       </div>
