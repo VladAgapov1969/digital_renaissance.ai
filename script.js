@@ -20,7 +20,9 @@ en: {
   aboutNote:"I combine academic foundations with hands-on engineering experience — and aim to make complex ideas understandable, testable and useful.",
   workEyebrow:"SELECTED EXPERIENCE",workTitle:'Built for<br><em>real constraints.</em>',work1:"Designed verifiable multi-agent workflows for enterprise automation, including spreadsheet reconciliation and content operations.",work2:"Developed hybrid analytical and ML approaches for network traffic detection at scale.",work3:"Built quantitative and risk-management software for financial institutions and consulting clients in Canada.",work4:"Led seminars and supported instruction in mathematical sciences at the University of Alberta.",
   contactEyebrow:"START A CONVERSATION",contactTitle:'Have a problem<br>worth <em>solving?</em>',contactIntro:"Tell me what you are trying to achieve. Include the context, constraints and the kind of help you need. I will reply to discuss a sensible next step.",
-  formName:"Your name",formEmail:"Email address",formInterest:"I'm interested in",formMessage:"A little about your goal",formSubmit:"Prepare email enquiry",formNote:"This form opens your email app with a prepared message. No information is stored on this website.",
+  formName:"Your name",formEmail:"Email address",formInterest:"I'm interested in",formMessage:"A little about your goal",
+  formSubmit:"Send enquiry",formNote:"Sent directly to Vladislav. You'll get a reply at the email you provide.",
+  formSending:"Sending…",
   footerLine:"Independent thinking. Verifiable engineering. Practical outcomes.",footerRights:"All rights reserved."
 },
 ru: {
@@ -44,7 +46,9 @@ ru: {
   aboutNote:"Я объединяю академическую подготовку с практической инженерией, чтобы сложные идеи становились понятными, проверяемыми и полезными.",
   workEyebrow:"ИЗБРАННЫЙ ОПЫТ",workTitle:'Решения для<br><em>реальных условий.</em>',work1:"Разработка проверяемых мультиагентных процессов для корпоративной автоматизации, включая сверку таблиц и операции с контентом.",work2:"Разработка гибридных аналитических и ML-подходов для обнаружения сетевого трафика в больших масштабах.",work3:"Создание количественного ПО и систем управления рисками для финансовых организаций и консалтинговых клиентов в Канаде.",work4:"Проведение семинаров и преподавание математических дисциплин в University of Alberta.",
   contactEyebrow:"НАЧАТЬ ДИАЛОГ",contactTitle:'Есть задача,<br>которую стоит <em>решить?</em>',contactIntro:"Расскажите, чего вы хотите достичь. Укажите контекст, ограничения и какая помощь нужна. Я отвечу и предложу разумный следующий шаг.",
-  formName:"Ваше имя",formEmail:"Электронная почта",formInterest:"Что вас интересует",formMessage:"Кратко опишите задачу",formSubmit:"Подготовить письмо",formNote:"Форма откроет почтовое приложение с подготовленным письмом. Данные на сайте не сохраняются.",
+  formName:"Ваше имя",formEmail:"Электронная почта",formInterest:"Что вас интересует",formMessage:"Кратко опишите задачу",
+  formSubmit:"Отправить заявку",formNote:"Отправляется напрямую Владиславу. Ответ придёт на указанный вами email.",
+  formSending:"Отправка…",
   footerLine:"Независимое мышление. Проверяемая инженерия. Практический результат.",footerRights:"Все права защищены."
 }
 };
@@ -72,11 +76,12 @@ menuToggle.addEventListener("click",()=>{
 document.querySelectorAll(".nav-links a").forEach(a=>a.addEventListener("click",()=>{
   document.querySelector(".nav-links").classList.remove("open");menuToggle.setAttribute("aria-expanded","false");menuToggle.textContent="☰";
 }));
-document.getElementById("contactForm").addEventListener("submit",e=>{
-  e.preventDefault(); const f=new FormData(e.currentTarget);
-  const subject=encodeURIComponent("Digital Renaissance enquiry — "+f.get("interest"));
-  const body=encodeURIComponent("Name: "+f.get("name")+"\nEmail: "+f.get("email")+"\nInterest: "+f.get("interest")+"\n\n"+f.get("message"));
-  document.getElementById("formStatus").textContent=currentLang==="en"?"Opening your email application…":"Открываю почтовое приложение…";
-  window.location.href=`mailto:vladislav.agapov@gmail.com?subject=${subject}&body=${body}`;
+// Formspree: native POST. Only show a "sending…" status and prevent double-submit.
+const contactForm=document.getElementById("contactForm");
+contactForm.addEventListener("submit",()=>{
+  const btn=contactForm.querySelector(".form-submit");
+  const status=document.getElementById("formStatus");
+  if(status) status.textContent=translations[currentLang].formSending;
+  if(btn) btn.disabled=true;
 });
 setLanguage(localStorage.getItem("dr-language")==="ru"?"ru":"en");
